@@ -2914,5 +2914,7 @@
   "maintenance.similar.purge_analyze_confirm_body": "这将清除相似/片段分组和分析恢复游标。指纹和已忽略配对会保留。下次分析将根据现有哈希重建分组。",
   "maintenance.similar.purge_analyze_confirm_btn": "清除分析结果",
   "maintenance.similar.purge_analyze_done": "分析记录已清除 — 运行分析以重建分组",
-  "tools.similar.pending": "{n} 个视频仍需提取指纹"
+  "tools.similar.pending": "{n} 个视频仍需提取指纹",
+  "settings.download.filename_blacklist": "文件名黑名单",
+  "settings.download.filename_blacklist_help": "每行一个规则（不区分大小写）。匹配任意规则的文件永远不会被下载，包括队列中的任务和链接。纯文本表示包含匹配，* 或 ? 表示通配符，re: 开头表示正则表达式。"
 }

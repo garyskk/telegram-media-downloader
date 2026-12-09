@@ -1236,6 +1236,13 @@
                                 <p class="text-xs text-tg-textSecondary mt-1" data-i18n="settings.download.prevent_sleep_help">The server stops the computer from going to sleep by itself, so the dashboard can be closed. The screen can still turn off. Works on Windows, macOS and Linux with systemd; in Docker, set this on the host.</p>
                                 <p id="setting-prevent-sleep-status" class="text-xs mt-1 hidden"></p>
                             </div>
+                            <div>
+                                <label for="setting-filename-blacklist" class="block text-tg-text text-sm mb-1" data-i18n="settings.download.filename_blacklist">Filename blacklist</label>
+                                <textarea id="setting-filename-blacklist" rows="3" spellcheck="false"
+                                    placeholder="sample&#10;*.apk&#10;re:^promo_\d+\.mp4$"
+                                    class="tg-input w-full text-sm font-mono"></textarea>
+                                <p class="text-xs text-tg-textSecondary mt-1" data-i18n="settings.download.filename_blacklist_help">One pattern per line (case-insensitive). Files matching any pattern are never downloaded, including queued items and links. Use plain text to match anywhere, * or ? for globs, or re: for a regex.</p>
+                            </div>
                             <!-- Download folder field retired in v2.9: it
                                  was read-only and changing it required CLI
                                  anyway, so it leaked information without

@@ -315,6 +315,9 @@ func (a *App) queueExplicitMessages(ctx context.Context, session *engine.Message
 			return "", 0, e
 		}
 		if !allowed {
+			if media, mErr := telegram.MessageAttachment(fresh.Message); mErr == nil && filenameBlacklisted(cfg, media.Name) {
+				return "", 0, errors.New("File name matches the download blacklist")
+			}
 			return "", 0, errors.New("Group account, suspension or ownership prevents this download")
 		}
 		targets[n] = target

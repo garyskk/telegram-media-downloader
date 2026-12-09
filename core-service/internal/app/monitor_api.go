@@ -215,9 +215,12 @@ func (a *App) ingestWorkWithForward(ctx context.Context, work *engine.Work, mess
 	if !allowed {
 		return engine.ErrFiltered
 	}
-	// Size limits saved after an item was queued still apply (#131).
-	if work.Origin == "live" || work.Origin == "history" {
-		if media, err := telegram.MessageAttachment(message); err == nil && oversized(cfg, media.FilterKey(), media, work.GroupID) {
+	// Size limits and filename blacklist saved after an item was queued still apply.
+	if media, err := telegram.MessageAttachment(message); err == nil {
+		if filenameBlacklisted(cfg, media.Name) {
+			return engine.ErrFiltered
+		}
+		if (work.Origin == "live" || work.Origin == "history") && oversized(cfg, media.FilterKey(), media, work.GroupID) {
 			return engine.ErrFiltered
 		}
 	}

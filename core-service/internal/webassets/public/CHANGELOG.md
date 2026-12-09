@@ -9,12 +9,13 @@ Ported from the `enhancement` fork onto 3.14.2.
 - **Download tombstones.** Files an operator deletes (gallery delete, NSFW and duplicate sweeps, disk rotation, rescue sweep) are remembered, so live and history ingestion do not download them again. A missing file that is auto-pruned does not create a tombstone. History pull-older and catch-up use the stored message bounds. Direct-scan forwards are not affected.
 - **Automatic faststart for new downloads (opt-in).** With `FASTSTART_AUTO=1`, new MP4 downloads are rewritten for instant streaming in the background, with its own stats and a playback-ready check. Fragmented MP4 files are detected and rejected as output. It is off by default. A rewrite changes the file size, so when it is on, the same media arriving for a later message is saved again instead of reused.
 - **Gallery Shuffle** reshuffles the grid one random page at a time, without repeats, also from the player. The gallery gets a `pinned=0` (unpinned only) filter, and new `GET /api/downloads/ids` and `POST /api/downloads/by-ids` endpoints.
+- **Filename blacklist** (`download.filenameBlacklist`, Settings → Download). One pattern per line (case-insensitive substring, `*`/`?` glob, or `re:` regex). Matching files are skipped across live monitoring, history backfill, already-queued jobs, pasted `t.me/` links, and Stories, and are never downloaded.
 ### Fixed
 - **Backup mirror accounting.** Mirror totals follow the files still stored. Purge actions are logged, retention counters are reconciled, and cron is cleared for non-snapshot modes. Remote orphans are deleted.
 ### Changed
 - Database: new tables `download_tombstones`, `video_fingerprints`, `video_frame_hashes`, `similar_groups`, `similar_group_members`, `similar_ignores`, `similar_partial_scans` and `similar_video_scans`, created automatically and idempotently on start.
 - `docker-compose.yml` builds the app from this tree (`build: .`). Watchtower and autoheal sit behind the profiles `autoupdate` and `autoheal`. Upstream `GOMEMLIMIT`, `TGDL_DOWNLOAD_THREADS` and `FASTSTART_CONCURRENCY` are kept.
-- Service worker cache version `v314200-enh1`.
+- Service worker cache version `v314200-enh2`.
 ### Removed
 - The fork's own HEVC `hvc1` retag and Safari rewrite in faststart are dropped. Use upstream's `TGDL_HEVC_HVC1` relabel at download time. Existing `hev1` files stay as they are.
 

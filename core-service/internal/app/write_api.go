@@ -104,6 +104,14 @@ func (a *App) handleAPIConfigSave(w http.ResponseWriter, r *http.Request) {
 				return
 			}
 		}
+		if value, present := raw["filenameBlacklist"]; present {
+			normalized, err := normalizeFilenameBlacklist(value)
+			if err != nil {
+				writeJSONError(w, http.StatusBadRequest, err.Error())
+				return
+			}
+			raw["filenameBlacklist"] = normalized
+		}
 		if value, present := raw["retries"]; present {
 			n := number(value, -1)
 			if n < 1 || n > 20 || n != math.Trunc(n) {

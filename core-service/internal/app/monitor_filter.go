@@ -76,6 +76,9 @@ func (a *App) monitorFilterConfig(ctx context.Context, cfg map[string]any, accou
 			return engine.Target{}, false, nil
 		}
 	}
+	if filenameBlacklisted(cfg, media.Name) {
+		return engine.Target{}, false, nil
+	}
 	// An explicit message link selects its media regardless of subscription
 	// filters. Account pinning, suspension and peer ownership still apply.
 	if engine.Origin(ctx) == "url" || engine.Origin(ctx) == "stories" {

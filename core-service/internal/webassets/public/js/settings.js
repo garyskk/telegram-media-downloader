@@ -179,6 +179,12 @@ export async function loadSettings() {
         bind('setting-folder-layout', ['chat_type', 'chat_topic_type', 'chat_type_topic'].includes(dl.folderLayout) ? dl.folderLayout : 'chat_type');
         bind('setting-prevent-sleep', ['off', 'jobs', 'always'].includes(dl.preventSleep) ? dl.preventSleep : 'off');
         loadPowerStatus();
+        const blacklistEl = document.getElementById('setting-filename-blacklist');
+        if (blacklistEl) {
+            blacklistEl.value = Array.isArray(dl.filenameBlacklist)
+                ? dl.filenameBlacklist.filter((p) => typeof p === 'string' && p.trim()).join('\n')
+                : '';
+        }
         bind('setting-path', dl.path || './data/downloads');
 
         // Max Download Speed — dual-input (numeric value + unit picker)
@@ -1734,6 +1740,13 @@ function _gatherScopedPayload(page) {
     return null;
 }
 
+function parseFilenameBlacklist(raw) {
+    return String(raw || '')
+        .split(/\r?\n/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+}
+
 // Single source of truth for the saved JSON shape. Both the manual Save
 // button and the auto-save flush call this — keeps validation / clamping
 // logic in lock-step.
@@ -1761,6 +1774,7 @@ function _gatherSettingsPayload() {
                 true,
             folderLayout: get('setting-folder-layout') || 'chat_type',
             preventSleep: get('setting-prevent-sleep') || 'off',
+            filenameBlacklist: parseFilenameBlacklist(get('setting-filename-blacklist')),
         },
         diskManagement: {
             maxTotalSize: combineDiskCap(
@@ -1887,6 +1901,7 @@ export async function saveSettings() {
                 true,
             folderLayout: get('setting-folder-layout') || 'chat_type',
             preventSleep: get('setting-prevent-sleep') || 'off',
+            filenameBlacklist: parseFilenameBlacklist(get('setting-filename-blacklist')),
         },
         diskManagement: {
             maxTotalSize: combineDiskCap(

@@ -2914,5 +2914,7 @@
     "maintenance.folders.skip.being_saved": "the file is still being saved",
     "maintenance.folders.skip.archive_offline": "its archive drive is not connected",
     "maintenance.folders.skip.symlink": "the new folder is a link",
-    "maintenance.folders.skip.not_a_file": "not a regular file"
+    "maintenance.folders.skip.not_a_file": "not a regular file",
+    "settings.download.filename_blacklist": "Filename blacklist",
+    "settings.download.filename_blacklist_help": "One pattern per line (case-insensitive). Files matching any pattern are never downloaded, including queued items and links. Use plain text to match anywhere, * or ? for globs, or re: for a regex."
 }

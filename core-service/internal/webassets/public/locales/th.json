@@ -2914,5 +2914,7 @@
     "maintenance.folders.skip.being_saved": "ไฟล์ยังบันทึกไม่เสร็จ",
     "maintenance.folders.skip.archive_offline": "ไม่ได้เสียบไดรฟ์ที่เก็บสำรอง",
     "maintenance.folders.skip.symlink": "โฟลเดอร์ใหม่เป็นลิงก์",
-    "maintenance.folders.skip.not_a_file": "ไม่ใช่ไฟล์ปกติ"
+    "maintenance.folders.skip.not_a_file": "ไม่ใช่ไฟล์ปกติ",
+    "settings.download.filename_blacklist": "บัญชีดำชื่อไฟล์",
+    "settings.download.filename_blacklist_help": "หนึ่งรูปแบบต่อบรรทัด (ไม่สนตัวพิมพ์เล็ก-ใหญ่) ไฟล์ที่ตรงกับรูปแบบจะไม่ถูกดาวน์โหลด รวมถึงรายการในคิวและลิงก์ ใช้ข้อความธรรมดาเพื่อจับคู่บางส่วน, * หรือ ? สำหรับ glob, หรือ re: สำหรับ regex"
 }

@@ -70,6 +70,9 @@ func (a *App) ingestTelegramWithForward(ctx context.Context, message *tg.Message
 	} else if tomb {
 		return download.Record{}, a.finishProcessingAttempt(context.WithoutCancel(ctx), attemptID, "duplicate_skipped", "operator_deleted", "", "not_applicable")
 	}
+	if cfg, cfgErr := a.config.Load(ctx); cfgErr == nil && filenameBlacklisted(cfg, item.Name) {
+		return download.Record{Skipped: true, SkipReason: "filename_blacklisted"}, a.finishProcessingAttempt(context.WithoutCancel(ctx), attemptID, "duplicate_skipped", "filename_blacklisted", "", "not_applicable")
+	}
 	forward, forwardSettings, forwardAccountID, err := a.forwardCandidate(ctx, item.GroupID, item.MessageID)
 	if err != nil {
 		return download.Record{}, a.failProcessingAttempt(context.WithoutCancel(ctx), attemptID, err)

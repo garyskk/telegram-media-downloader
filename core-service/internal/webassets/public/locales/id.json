@@ -2914,5 +2914,7 @@
     "maintenance.folders.skip.being_saved": "file masih disimpan",
     "maintenance.folders.skip.archive_offline": "drive arsipnya tidak terhubung",
     "maintenance.folders.skip.symlink": "folder baru berupa tautan",
-    "maintenance.folders.skip.not_a_file": "bukan file biasa"
+    "maintenance.folders.skip.not_a_file": "bukan file biasa",
+    "settings.download.filename_blacklist": "Daftar hitam nama file",
+    "settings.download.filename_blacklist_help": "Satu pola per baris (tidak peka huruf besar/kecil). File yang cocok tidak akan pernah diunduh, termasuk item di antrean dan tautan. Gunakan teks biasa untuk kecocokan sebagian, * atau ? untuk glob, atau re: untuk regex."
 }
