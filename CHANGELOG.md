@@ -11,11 +11,12 @@ Ported from the `enhancement` fork onto 3.14.2.
 - **Gallery Shuffle** reshuffles the grid one random page at a time, without repeats, also from the player. The gallery gets a `pinned=0` (unpinned only) filter, and new `GET /api/downloads/ids` and `POST /api/downloads/by-ids` endpoints.
 - **Filename blacklist** (`download.filenameBlacklist`, Settings → Download). One pattern per line (case-insensitive substring, `*`/`?` glob, or `re:` regex). Matching files are skipped across live monitoring, history backfill, already-queued jobs, pasted `t.me/` links, and Stories, and are never downloaded.
 ### Fixed
+- **Viewer black screen after pull-down dismiss.** Pulling down to close the media viewer left `#modal-swipe` translated off-screen (`translateY(100vh)`), so opening another video or photo showed only the black modal backdrop. `attachDragDismiss`, `openMediaViewer`, and `closeMediaViewer` now reset `#modal-swipe` transform/transition/opacity and cancel pending dismiss timers.
 - **Backup mirror accounting.** Mirror totals follow the files still stored. Purge actions are logged, retention counters are reconciled, and cron is cleared for non-snapshot modes. Remote orphans are deleted.
 ### Changed
 - Database: new tables `download_tombstones`, `video_fingerprints`, `video_frame_hashes`, `similar_groups`, `similar_group_members`, `similar_ignores`, `similar_partial_scans` and `similar_video_scans`, created automatically and idempotently on start.
 - `docker-compose.yml` builds the app from this tree (`build: .`). Watchtower and autoheal sit behind the profiles `autoupdate` and `autoheal`. Upstream `GOMEMLIMIT`, `TGDL_DOWNLOAD_THREADS` and `FASTSTART_CONCURRENCY` are kept.
-- Service worker cache version `v314200-enh2`.
+- Service worker cache version `v314200-enh3`.
 ### Removed
 - The fork's own HEVC `hvc1` retag and Safari rewrite in faststart are dropped. Use upstream's `TGDL_HEVC_HVC1` relabel at download time. Existing `hev1` files stay as they are.
 

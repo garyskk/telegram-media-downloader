@@ -637,12 +637,21 @@ function _setTypeChip(file) {
     chip.classList.toggle('hidden', !label);
 }
 
+function _resetModalSwipe() {
+    const swipe = document.getElementById('modal-swipe');
+    if (!swipe) return;
+    swipe.style.transform = '';
+    swipe.style.transition = '';
+    swipe.style.opacity = '';
+}
+
 export function openMediaViewer(index) {
     state.currentFileIndex = index;
     const file = state.files[index];
     if (!file) return;
 
     const modal = document.getElementById('media-modal');
+    _resetModalSwipe();
     const imageContainer = document.getElementById('image-container');
     const image = document.getElementById('modal-image');
     const videoContainer = document.getElementById('video-container');
@@ -2667,6 +2676,7 @@ export function closeMediaViewer() {
     }
     _stopSlideshow();
     modal.classList.add('hidden');
+    _resetModalSwipe();
     document.body.style.overflow = '';
     if (_viewerOverlay != null) {
         const token = _viewerOverlay;

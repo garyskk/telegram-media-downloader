@@ -254,10 +254,18 @@ export function attachDragDismiss(el, { onDismiss, threshold = 80, shouldIgnore 
     let startY = 0,
         dy = 0,
         pointerId = null,
-        active = false;
+        active = false,
+        dismissTimer = null;
+    function clearDismissTimer() {
+        if (dismissTimer) {
+            clearTimeout(dismissTimer);
+            dismissTimer = null;
+        }
+    }
     function down(e) {
         if (e.pointerType === 'mouse' && e.button !== 0) return;
         if (shouldIgnore?.()) return;
+        clearDismissTimer();
         active = true;
         pointerId = e.pointerId;
         startY = e.clientY;
@@ -269,6 +277,7 @@ export function attachDragDismiss(el, { onDismiss, threshold = 80, shouldIgnore 
         if (shouldIgnore?.()) {
             // A second finger / zoom started mid-drag: abort and snap back.
             active = false;
+            dy = 0;
             el.style.transition = '';
             el.style.transform = '';
             return;
@@ -278,11 +287,19 @@ export function attachDragDismiss(el, { onDismiss, threshold = 80, shouldIgnore 
     }
     function up(e) {
         if (!active || e.pointerId !== pointerId) return;
+        const delta = dy;
         active = false;
+        dy = 0;
         el.style.transition = '';
-        if (dy > threshold) {
+        if (delta > threshold) {
+            clearDismissTimer();
             el.style.transform = 'translateY(100vh)';
-            setTimeout(() => onDismiss?.(), 180);
+            dismissTimer = setTimeout(() => {
+                dismissTimer = null;
+                onDismiss?.();
+                el.style.transform = '';
+                el.style.transition = '';
+            }, 180);
         } else {
             el.style.transform = '';
         }
@@ -292,6 +309,7 @@ export function attachDragDismiss(el, { onDismiss, threshold = 80, shouldIgnore 
     el.addEventListener('pointerup', up);
     el.addEventListener('pointercancel', up);
     return () => {
+        clearDismissTimer();
         el.removeEventListener('pointerdown', down);
         el.removeEventListener('pointermove', move);
         el.removeEventListener('pointerup', up);
